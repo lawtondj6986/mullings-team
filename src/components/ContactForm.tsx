@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+const selectClass =
+  "field appearance-none bg-[url('data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%228%22%3E%3Cpath%20d=%22M1%201l5%205%205-5%22%20fill=%22none%22%20stroke=%22%230a1f44%22%20stroke-width=%221.5%22/%3E%3C/svg%3E')] bg-[right_0.25rem_center] bg-no-repeat pr-8";
 const interests = ["Advisory", "Development", "Sales", "Leasing"] as const;
 
 type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message: string };
@@ -9,6 +11,21 @@ type Status = { state: "idle" | "sending" | "sent" } | { state: "error"; message
 export function ContactForm() {
   const [status, setStatus] = useState<Status>({ state: "idle" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The "How can we help?" selector hands its choice to this form.
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const { interest, message } = (event as CustomEvent<{ interest: string; message: string }>).detail;
+      const form = formRef.current;
+      if (!form) return;
+      (form.elements.namedItem("interest") as HTMLSelectElement).value = interest;
+      const box = form.elements.namedItem("message") as HTMLTextAreaElement;
+      if (!box.value.trim()) box.value = message;
+    };
+    window.addEventListener("mt:prefill", onPrefill);
+    return () => window.removeEventListener("mt:prefill", onPrefill);
+  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -59,7 +76,7 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
       <div>
         <label htmlFor="name" className="field-label">
           Name <span aria-hidden>*</span>
@@ -84,10 +101,33 @@ export function ContactForm() {
         <label htmlFor="interest" className="field-label">
           Interest
         </label>
-        <select id="interest" name="interest" defaultValue="Advisory" className="field appearance-none bg-[url('data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%228%22%3E%3Cpath%20d=%22M1%201l5%205%205-5%22%20fill=%22none%22%20stroke=%22%230a1f44%22%20stroke-width=%221.5%22/%3E%3C/svg%3E')] bg-[right_0.25rem_center] bg-no-repeat pr-8">
+        <select id="interest" name="interest" defaultValue="Advisory" className={selectClass}>
           {interests.map((interest) => (
             <option key={interest}>{interest}</option>
           ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="propertyType" className="field-label">
+          Property type
+        </label>
+        <select id="propertyType" name="propertyType" defaultValue="" className={selectClass}>
+          <option value="">Select</option>
+          <option>Commercial</option>
+          <option>Residential</option>
+          <option>Both</option>
+        </select>
+      </div>
+      <div>
+        <label htmlFor="timeline" className="field-label">
+          Timeline
+        </label>
+        <select id="timeline" name="timeline" defaultValue="" className={selectClass}>
+          <option value="">Select</option>
+          <option>Immediately</option>
+          <option>Within 3 months</option>
+          <option>3 to 12 months</option>
+          <option>Exploring options</option>
         </select>
       </div>
       <div className="sm:col-span-2">

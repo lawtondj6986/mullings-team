@@ -169,7 +169,8 @@
     transition: background-size 450ms var(--ease-refined);
   }
   .link-rule:hover,
-  .link-rule:focus-visible {
+  .link-rule:focus-visible,
+  .link-rule[aria-current="true"] {
     background-size: 100% 1px;
   }
 
@@ -202,5 +203,17 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-navy-600);
+  }
+}
+
+@media print {
+  html {
+    font-size: 12px;
+  }
+  body {
+    background: #fff;
+  }
+  @page {
+    margin: 14mm;
   }
 }

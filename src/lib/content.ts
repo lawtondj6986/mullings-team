@@ -1,5 +1,9 @@
 import type { ArtVariant } from "@/components/ArchitecturalArt";
 
+/** Stock photography (Unsplash licence). Replace with the team's own photography when available. */
+export const photo = (id: string, w = 1600) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
 export type Sector = "Commercial" | "Residential";
 
 export const services: {
@@ -17,6 +21,7 @@ export const services: {
       "Clear counsel before capital is committed. We assess site, market, and structure so every decision is made on evidence.",
     points: ["Acquisition and disposition strategy", "Highest-and-best-use analysis", "Owner and investor representation"],
     art: "plan",
+    image: photo("1503387762-592deb58ef4e"),
   },
   {
     id: "development",
@@ -25,6 +30,7 @@ export const services: {
       "From entitlement to delivery, we manage the full course of a project with discipline on schedule, cost, and quality.",
     points: ["Site selection and feasibility", "Entitlements and permitting", "Ground-up and adaptive reuse"],
     art: "tower",
+    image: photo("1527335988388-b40ee248d80c"),
   },
   {
     id: "sales",
@@ -33,6 +39,7 @@ export const services: {
       "Precise positioning and qualified exposure for commercial assets and residential property, managed through closing.",
     points: ["Pricing grounded in current market data", "Targeted, discreet marketing", "Negotiation and transaction management"],
     art: "residence",
+    image: photo("1783197677947-12060a1405fe"),
   },
   {
     id: "leasing",
@@ -41,6 +48,7 @@ export const services: {
       "Landlord and tenant representation that protects long-term asset value and secures the right occupancy on the right terms.",
     points: ["Retail, office, and industrial space", "Multifamily and single-family rentals", "Lease structuring and renewal strategy"],
     art: "storefront",
+    image: photo("1554232456-8727aae0cfa4"),
   },
 ];
 
@@ -49,84 +57,88 @@ export type Property = {
   title: string;
   sector: Sector;
   type: string;
-  status: "For Sale" | "For Lease" | "In Development";
+  /** Short tag over the image: the services offered for this asset class, or a listing status. */
+  status: string;
   location: string;
   specs: string[];
   art: ArtVariant;
-  /** Path under /public. When set, the photograph replaces the illustration. */
+  /** Photograph URL or path under /public. Falls back to the brand illustration. */
   image?: string;
-  /** Sample entries carry a visible "Sample" tag. Remove the flag on real listings. */
+  /** Set on placeholder listings to show a visible "Sample" tag. */
   sample?: boolean;
 };
 
-// TODO: Replace with live inventory. Every entry below is illustrative and is
-// labelled "Sample" on the site until `sample` is removed.
+/**
+ * The asset classes the team works across. These are categories, not listings:
+ * nothing here claims a specific property is available. To publish real
+ * listings, add entries with an address in `location` and a status such as "For Sale".
+ */
 export const properties: Property[] = [
   {
-    id: "downtown-mixed-use",
-    title: "Downtown Mixed-Use Block",
+    id: "mixed-use",
+    title: "Mixed-Use",
     sector: "Commercial",
-    type: "Mixed-Use",
-    status: "In Development",
-    location: "Brockton, MA",
-    specs: ["Ground-floor retail", "Residences above"],
+    type: "Downtown & Main Street",
+    status: "Development · Sales · Leasing",
+    location: "Ground-floor commercial with residences above",
+    specs: ["Repositioning", "Adaptive reuse"],
     art: "tower",
-    sample: true,
+    image: photo("1774247800283-69bd4a32d61b"),
   },
   {
-    id: "corridor-retail",
-    title: "Corridor Retail Center",
+    id: "retail",
+    title: "Retail",
     sector: "Commercial",
-    type: "Retail",
-    status: "For Lease",
-    location: "Brockton, MA",
-    specs: ["Inline and end-cap suites", "On-site parking"],
+    type: "Storefront & Plaza",
+    status: "Sales · Leasing",
+    location: "Street retail, inline suites, and neighborhood centers",
+    specs: ["Tenant placement", "Landlord representation"],
     art: "storefront",
-    sample: true,
+    image: photo("1738327265020-381120dd6bc9"),
   },
   {
-    id: "professional-office",
-    title: "Professional Office Building",
+    id: "office",
+    title: "Office",
     sector: "Commercial",
-    type: "Office",
-    status: "For Sale",
-    location: "South Shore, MA",
-    specs: ["Multi-tenant", "Value-add opportunity"],
+    type: "Professional & Medical",
+    status: "Advisory · Sales · Leasing",
+    location: "Single- and multi-tenant office buildings",
+    specs: ["Lease structuring", "Value-add strategy"],
     art: "midrise",
-    sample: true,
+    image: photo("1621831337128-35676ca30868"),
   },
   {
-    id: "multifamily-residences",
-    title: "Multifamily Residences",
+    id: "multifamily",
+    title: "Multifamily",
     sector: "Residential",
-    type: "Multifamily",
-    status: "For Lease",
-    location: "Brockton, MA",
-    specs: ["One- and two-bedroom homes", "Newly renovated"],
+    type: "Apartments & Investment",
+    status: "Advisory · Sales · Leasing",
+    location: "Two-family homes through apartment communities",
+    specs: ["Investment analysis", "Leasing programs"],
     art: "midrise",
-    sample: true,
+    image: photo("1638973140785-3b918e290682"),
   },
   {
-    id: "townhome-collection",
-    title: "Townhome Collection",
+    id: "townhomes",
+    title: "Townhomes & Condominiums",
     sector: "Residential",
     type: "New Construction",
-    status: "In Development",
-    location: "Greater Brockton, MA",
-    specs: ["Attached townhomes", "Private garages"],
+    status: "Development · Sales",
+    location: "Attached homes and small residential communities",
+    specs: ["Site planning", "Pre-sales"],
     art: "townhomes",
-    sample: true,
+    image: photo("1782116987589-046f4908e130"),
   },
   {
-    id: "single-family-residence",
-    title: "Single-Family Residence",
+    id: "single-family",
+    title: "Single-Family Homes",
     sector: "Residential",
-    type: "Single-Family",
-    status: "For Sale",
-    location: "South Shore, MA",
-    specs: ["Four bedrooms", "Established neighborhood"],
+    type: "Resale & New Build",
+    status: "Sales · Leasing",
+    location: "Established neighborhoods across the South Shore",
+    specs: ["Buyer representation", "Seller representation"],
     art: "residence",
-    sample: true,
+    image: photo("1772313952254-dae19b91854b"),
   },
 ];
 
@@ -167,5 +179,115 @@ export const commitments = [
   {
     quote: "You will always know where your project stands, what comes next, and who is responsible.",
     label: "On communication",
+  },
+];
+
+export const pathways = [
+  {
+    id: "buy",
+    label: "Buy",
+    interest: "Sales",
+    title: "Acquire the right property on the right terms",
+    body: "We define the brief, source on and off market, and negotiate with the numbers in hand, for a first home or a commercial acquisition.",
+    steps: ["Define criteria and budget", "Source and tour opportunities", "Negotiate, diligence, and close"],
+    message: "I am interested in buying a property.",
+  },
+  {
+    id: "sell",
+    label: "Sell",
+    interest: "Sales",
+    title: "Position your property to achieve its full value",
+    body: "Pricing grounded in current market data, considered presentation, and qualified exposure, managed through to closing.",
+    steps: ["Valuation and pricing strategy", "Preparation and marketing", "Offers, negotiation, and closing"],
+    message: "I am interested in selling a property.",
+  },
+  {
+    id: "lease-space",
+    label: "Find Space",
+    interest: "Leasing",
+    title: "Secure space that works for your business or household",
+    body: "Tenant representation for retail, office, and industrial users, and for residents seeking a quality rental.",
+    steps: ["Clarify requirements", "Shortlist and tour", "Negotiate terms and lease"],
+    message: "I am looking for space to lease.",
+  },
+  {
+    id: "lease-out",
+    label: "Lease My Property",
+    interest: "Leasing",
+    title: "Fill your property with the right occupancy",
+    body: "Landlord representation that protects long-term asset value: positioning, marketing, tenant qualification, and lease structure.",
+    steps: ["Rent analysis and positioning", "Marketing and showings", "Qualification and lease execution"],
+    message: "I own a property I would like to lease.",
+  },
+  {
+    id: "develop",
+    label: "Develop",
+    interest: "Development",
+    title: "Take a site from concept to completion",
+    body: "Feasibility, entitlements, and delivery for ground-up construction and adaptive reuse, with discipline on schedule and cost.",
+    steps: ["Feasibility and site control", "Entitlements and design", "Construction and delivery"],
+    message: "I have a site or project I would like to develop.",
+  },
+  {
+    id: "invest",
+    label: "Invest",
+    interest: "Advisory",
+    title: "Build a portfolio on evidence, not assumption",
+    body: "Acquisition strategy, underwriting support, and hold-or-sell analysis for owners and investors at any scale.",
+    steps: ["Goals and strategy", "Underwriting and selection", "Acquisition and asset planning"],
+    message: "I am interested in investment property.",
+  },
+] as const;
+
+export const process = [
+  { title: "Listen", body: "We begin with your objectives, constraints, and timeline." },
+  { title: "Analyze", body: "Site, market, and financial review. Every figure sourced." },
+  { title: "Strategy", body: "A clear recommendation with the reasoning behind it." },
+  { title: "Execute", body: "Marketing, negotiation, entitlements, or construction." },
+  { title: "Deliver", body: "A clean close, and a relationship that continues after it." },
+];
+
+// TODO: confirm the communities the team serves.
+export const serviceArea = [
+  "Brockton",
+  "Easton",
+  "Stoughton",
+  "Avon",
+  "Abington",
+  "Whitman",
+  "Holbrook",
+  "Randolph",
+  "West Bridgewater",
+  "East Bridgewater",
+  "Bridgewater",
+  "Raynham",
+];
+
+export const areaPhoto = photo("1770697952050-2753065588b6", 2400);
+
+export const faqs = [
+  {
+    q: "Do you work with both commercial and residential clients?",
+    a: "Yes. The team provides advisory, development, sales, and leasing services across both commercial and residential property, and many clients work with us on both.",
+  },
+  {
+    q: "What areas do you serve?",
+    a: "We are based in Brockton, Massachusetts and work throughout the surrounding South Shore communities. If your property is nearby, we are glad to discuss it.",
+  },
+  {
+    q: "I own a property and am unsure whether to sell, lease, or redevelop. Where do I start?",
+    a: "Start with an advisory conversation. We review the property, the market, and your goals, then lay out the realistic options and what each is likely to mean for you.",
+  },
+  {
+    q: "Do you represent tenants as well as landlords?",
+    a: "Yes. We represent businesses and residents seeking space, and owners seeking the right occupancy for their property.",
+  },
+  {
+    q: "How are fees structured?",
+    a: "Fees depend on the service and the assignment. They are explained up front and agreed in writing before any engagement begins.",
+  },
+  {
+    q: "What happens after I submit an inquiry?",
+    a: "Every inquiry is reviewed personally by the team. We respond as promptly as possible to arrange a conversation, in confidence and with no obligation.",
   },
 ];

@@ -21,7 +21,8 @@ Everything to fill in lives in two files and is marked `TODO`.
 | Phone, email, office address, social links | `src/lib/site.ts` |
 | Brokerage name / license disclosure (shown in footer) | `src/lib/site.ts` → `brokerageDisclosure` |
 | Production domain | `NEXT_PUBLIC_SITE_URL` |
-| Real listings (remove `sample: true`, add `image`) | `src/lib/content.ts` → `properties` |
+| Real listings (the grid currently shows asset classes, not listings) | `src/lib/content.ts` → `properties` |
+| Communities served | `src/lib/content.ts` → `serviceArea` |
 | Client testimonials (section switches over automatically) | `src/lib/content.ts` → `testimonials` |
 | Principal portrait | `public/team/marc-mullings.jpg` (path set in `src/lib/site.ts`) |
 | Photography for services | `src/lib/content.ts` → `services[].image` |
@@ -31,6 +32,8 @@ Everything to fill in lives in two files and is marked `TODO`.
 Empty contact fields are hidden on the site and left out of the structured data, so nothing invented is ever published.
 
 ## Imagery
+
+Stock photographs are served from Unsplash (see `photo()` in `src/lib/content.ts`) and credited in the footer. Swap any of them for your own by changing its `image` value.
 
 Put photographs in `public/` and reference them by path (for example `image: "/properties/main-st.jpg"`). They render through `next/image`. Where no photograph is set, the site draws a brand illustration (`src/components/ArchitecturalArt.tsx`) in the logo's navy-and-gold vocabulary.
 

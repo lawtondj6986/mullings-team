@@ -12,12 +12,12 @@ export function FeaturedProperties() {
           <SectionHeading
             id="properties-heading"
             eyebrow="Portfolio"
-            title="Featured properties"
-            intro="A selection of commercial and residential opportunities for sale, for lease, and in development."
+            title="The property we work across"
+            intro="Six asset classes, one team. Current availabilities are shared directly with clients; inquire for the active list."
           />
           <Reveal className="hidden shrink-0 lg:block">
             <Link href="/properties" className="btn btn-outline">
-              View All
+              Explore All
             </Link>
           </Reveal>
         </div>
@@ -28,7 +28,7 @@ export function FeaturedProperties() {
 
         <div className="mt-12 text-center lg:hidden">
           <Link href="/properties" className="btn btn-outline w-full sm:w-auto">
-            View All Properties
+            Explore All
           </Link>
         </div>
       </div>

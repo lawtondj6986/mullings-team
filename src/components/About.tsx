@@ -69,12 +69,20 @@ export function About() {
               </p>
               <p>In his spare time, he can be found relaxing with the family bulldog, Jax.</p>
             </div>
-            <Link
-              href="/#contact"
-              className="link-rule mt-8 inline-block text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-navy-900"
-            >
-              Start a conversation
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+              <Link
+                href="/#contact"
+                className="link-rule text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-navy-900"
+              >
+                Start a conversation
+              </Link>
+              <Link
+                href="/brief"
+                className="link-rule text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-navy-900"
+              >
+                Capabilities brief
+              </Link>
+            </div>
           </Reveal>
         </div>
       </div>

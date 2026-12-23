@@ -4,9 +4,9 @@ import { PropertyGrid } from "@/components/PropertyGrid";
 import { properties } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Properties",
+  title: "Portfolio Focus",
   description:
-    "Commercial and residential properties for sale, for lease, and in development with The Mullings Team in Brockton and the South Shore of Massachusetts.",
+    "The commercial and residential asset classes The Mullings Team advises on, develops, sells, and leases in Brockton and the South Shore of Massachusetts.",
   alternates: { canonical: "/properties" },
 };
 
@@ -15,9 +15,9 @@ export default function PropertiesPage() {
     <>
       <section className="container-site pt-40 pb-24 lg:pt-48 lg:pb-32">
         <p className="eyebrow">Portfolio</p>
-        <h1 className="display mt-6 text-5xl text-balance lg:text-7xl">Properties</h1>
+        <h1 className="display mt-6 text-5xl text-balance lg:text-7xl">Portfolio focus</h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-navy-600 sm:text-lg">
-          Commercial and residential opportunities for sale, for lease, and in development.
+          The commercial and residential asset classes we advise on, develop, sell, and lease. Current availabilities are shared directly with clients.
         </p>
         <div className="mt-14">
           <PropertyGrid properties={properties} />

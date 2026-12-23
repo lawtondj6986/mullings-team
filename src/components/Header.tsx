@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { nav, site, telHref } from "@/lib/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const { scrollYProgress } = useScroll();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -17,6 +19,21 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = nav
+      .map((item) => document.getElementById(item.href.split("#")[1]))
+      .filter(Boolean) as HTMLElement[];
+    if (!sections.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -56,7 +73,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500 ease-refined ${
+      className={`fixed inset-x-0 top-0 z-50 border-b print:hidden transition-[background-color,border-color,box-shadow] duration-500 ease-refined ${
         solid
           ? "border-line bg-paper/95 shadow-[0_1px_24px_-12px_rgba(10,31,68,0.25)] backdrop-blur-md"
           : "border-transparent bg-transparent"
@@ -101,11 +118,12 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
-          <ul className="flex items-center gap-9">
+          <ul className="flex items-center gap-7 xl:gap-9">
             {nav.slice(0, -1).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  aria-current={active === item.href.split("#")[1] ? "true" : undefined}
                   className="link-rule text-[0.75rem] font-medium uppercase tracking-[0.2em] text-navy-900"
                 >
                   {item.label}
@@ -141,6 +159,12 @@ export function Header() {
           </span>
         </button>
       </div>
+
+      <motion.div
+        aria-hidden
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 -bottom-px z-50 h-0.5 origin-left bg-gold-500"
+      />
 
       <AnimatePresence>
         {open ? (

@@ -10,8 +10,8 @@ const link = "link-rule text-sm text-navy-900";
 export function Footer() {
   const { phone, email } = site.contact;
   return (
-    <footer className="bg-paper">
-      <div className="container-site pt-20 pb-10">
+    <footer className="bg-paper print:hidden">
+      <div className="container-site pt-20 pb-28 lg:pb-10">
         <div className="flex flex-col items-center text-center">
           <Link href="/" aria-label={`${site.name} home`}>
             <Image
@@ -83,6 +83,11 @@ export function Footer() {
                   Submit an inquiry
                 </Link>
               </p>
+              <p>
+                <Link href="/brief" className={link}>
+                  Capabilities brief
+                </Link>
+              </p>
             </address>
           </div>
         </div>
@@ -95,7 +100,7 @@ export function Footer() {
               &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
             </p>
             {site.brokerageDisclosure ? <p>{site.brokerageDisclosure}</p> : null}
-            <p>Equal Housing Opportunity.</p>
+            <p>Equal Housing Opportunity. Photography: Unsplash contributors.</p>
           </div>
           <ul className="flex gap-8">
             <li>

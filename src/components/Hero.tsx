@@ -77,8 +77,8 @@ export function Hero() {
           </motion.p>
 
           <motion.div {...rise(0.4)} className="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
-            <Link href="/#properties" className="btn btn-primary w-full sm:w-auto">
-              View Properties
+            <Link href="/#pathways" className="btn btn-primary w-full sm:w-auto">
+              Explore Opportunities
             </Link>
             <Link href="/#contact" className="btn btn-outline w-full sm:w-auto">
               Speak With an Advisor

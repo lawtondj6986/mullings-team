@@ -19,6 +19,8 @@ export async function POST(request: Request) {
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 40);
   const message = clean(body.message, 4000);
+  const propertyType = clean(body.propertyType, 40) || "Not specified";
+  const timeline = clean(body.timeline, 40) || "Not specified";
   const interest = INTERESTS.includes(clean(body.interest, 40)) ? clean(body.interest, 40) : "General";
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -39,7 +41,7 @@ export async function POST(request: Request) {
       to: [INQUIRY_TO_EMAIL],
       reply_to: email,
       subject: `New ${interest} inquiry from ${name}`,
-      text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "Not provided"}`, `Interest: ${interest}`, "", message].join("\n"),
+      text: [`Name: ${name}`, `Email: ${email}`, `Phone: ${phone || "Not provided"}`, `Interest: ${interest}`, `Property type: ${propertyType}`, `Timeline: ${timeline}`, "", message].join("\n"),
     }),
   });
 
