@@ -61,6 +61,16 @@ export function Contact() {
               <dd className="mt-2 font-serif text-2xl text-navy-900">{site.principal.name}</dd>
             </div>
           </dl>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
+            {phone ? (
+              <a href={telHref(phone)} className="btn btn-primary">
+                Call {site.principal.name.split(" ")[0]}
+              </a>
+            ) : null}
+            <a href="/marc-mullings.vcf" download className="btn btn-outline">
+              Save Contact
+            </a>
+          </div>
         </Reveal>
 
         <Reveal delay={0.12} className="lg:col-span-7">

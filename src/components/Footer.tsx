@@ -84,6 +84,11 @@ export function Footer() {
                 </Link>
               </p>
               <p>
+                <Link href="/#communities" className={link}>
+                  Communities we serve
+                </Link>
+              </p>
+              <p>
                 <Link href="/brief" className={link}>
                   Capabilities brief
                 </Link>

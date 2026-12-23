@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { site, telHref } from "@/lib/site";
 
 const selectClass =
   "field appearance-none bg-[url('data:image/svg+xml;utf8,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2212%22%20height=%228%22%3E%3Cpath%20d=%22M1%201l5%205%205-5%22%20fill=%22none%22%20stroke=%22%230a1f44%22%20stroke-width=%221.5%22/%3E%3C/svg%3E')] bg-[right_0.25rem_center] bg-no-repeat pr-8";
@@ -59,7 +61,7 @@ export function ContactForm() {
         state: "error",
         message:
           body?.error === "not_configured"
-            ? "Online inquiries are not yet active. Please reach us using the contact details on this page."
+            ? `Online inquiries are not yet active. Please call us${site.contact.phone ? ` at ${site.contact.phone}` : ""}.`
             : "We could not send your inquiry. Please try again, or reach us directly.",
       });
     } catch {
@@ -153,6 +155,23 @@ export function ContactForm() {
           {status.state === "error" ? <span className="text-[#9b1c1c]">{status.message}</span> : null}
         </p>
       </div>
+      <p className="text-xs leading-relaxed text-navy-600 sm:col-span-2">
+        By submitting, you agree to our{" "}
+        <Link href="/privacy" className="underline decoration-gold-500 underline-offset-4">
+          Privacy Policy
+        </Link>
+        . Your details are used only to respond to your inquiry.
+        {site.contact.phone ? (
+          <>
+            {" "}
+            Prefer to talk? Call{" "}
+            <a href={telHref(site.contact.phone)} className="font-semibold text-navy-900 tabular-nums">
+              {site.contact.phone}
+            </a>
+            .
+          </>
+        ) : null}
+      </p>
     </form>
   );
 }

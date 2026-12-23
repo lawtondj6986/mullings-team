@@ -1,3 +1,4 @@
+import { communities } from "@/lib/communities";
 import { services } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -26,10 +27,7 @@ export function JsonLd() {
       ...(location.postalCode ? { postalCode: location.postalCode } : {}),
       addressCountry: location.country,
     },
-    areaServed: [
-      { "@type": "City", name: "Brockton", containedInPlace: { "@type": "State", name: "Massachusetts" } },
-      { "@type": "AdministrativeArea", name: "South Shore, Massachusetts" },
-    ],
+    areaServed: communities.map((c) => ({ "@type": "City", name: `${c.name}, Massachusetts` })),
     founder: {
       "@type": "Person",
       name: site.principal.name,

@@ -117,7 +117,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-10 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           <ul className="flex items-center gap-7 xl:gap-9">
             {nav.slice(0, -1).map((item) => (
               <li key={item.href}>
@@ -131,6 +131,11 @@ export function Header() {
               </li>
             ))}
           </ul>
+          {site.contact.phone ? (
+            <a href={telHref(site.contact.phone)} className="link-rule hidden text-[0.8125rem] font-medium tracking-[0.06em] text-navy-900 tabular-nums xl:block">
+              {site.contact.phone}
+            </a>
+          ) : null}
           <Link href="/#contact" className="btn btn-outline !min-h-11 !px-6 !py-2.5">
             Inquire
           </Link>

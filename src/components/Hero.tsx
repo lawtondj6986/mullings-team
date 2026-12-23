@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 16 },
@@ -84,6 +84,15 @@ export function Hero() {
               Speak With an Advisor
             </Link>
           </motion.div>
+
+          {site.contact.phone ? (
+            <motion.p {...rise(0.46)} className="mt-6 text-sm text-navy-600">
+              Or call {principal.name.split(" ")[0]} directly:{" "}
+              <a href={telHref(site.contact.phone)} className="link-rule font-semibold text-navy-900 tabular-nums">
+                {site.contact.phone}
+              </a>
+            </motion.p>
+          ) : null}
 
           {/* Compact principal card: phones and tablets */}
           <motion.figure

@@ -84,7 +84,7 @@ export function PropertyGrid({ properties, limit }: { properties: Property[]; li
       </div>
 
       <p className="sr-only" aria-live="polite">
-        Showing {visible.length} {filter === "All" ? "" : filter.toLowerCase()} properties
+        Showing {visible.length} {filter === "All" ? "" : filter.toLowerCase()} asset classes
       </p>
 
       <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
