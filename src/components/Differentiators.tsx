@@ -20,7 +20,7 @@ export function Differentiators() {
           </h2>
         </Reveal>
 
-        <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {differentiators.map((item, i) => (
             <Reveal as="li" key={item.title} delay={i * 0.08} className="border-t border-gold-500/60 pt-8">
               <span aria-hidden className="font-serif text-5xl text-gold-400">

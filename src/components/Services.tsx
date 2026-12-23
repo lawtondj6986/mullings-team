@@ -15,7 +15,7 @@ export function Services() {
           intro="Four disciplines, one accountable team. Each is offered across commercial and residential property."
         />
 
-        <ul className="mt-16 grid gap-x-10 gap-y-16 md:grid-cols-2 lg:mt-20 lg:gap-x-14 lg:gap-y-20">
+        <ul className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2 lg:mt-14 lg:gap-x-14 lg:gap-y-20">
           {services.map((service, i) => (
             <Reveal as="li" key={service.id} delay={(i % 2) * 0.1}>
               <article className="group">

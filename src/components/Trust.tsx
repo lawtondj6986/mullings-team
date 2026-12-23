@@ -22,7 +22,7 @@ export function Trust() {
           title={hasTestimonials ? "In our clients' words" : "The standard we hold ourselves to"}
         />
 
-        <ul className="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-line">
+        <ul className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-line">
           {items.map((item, i) => (
             <Reveal as="li" key={item.quote} delay={i * 0.1} className="lg:px-12 lg:first:pl-0 lg:last:pr-0">
               <figure className="flex h-full flex-col">

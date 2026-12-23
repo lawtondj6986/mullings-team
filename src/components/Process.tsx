@@ -12,7 +12,7 @@ export function Process() {
           eyebrow="Our Process"
           title="A disciplined path from first conversation to close"
         />
-        <ol className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-5 lg:gap-6">
+        <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5 lg:gap-6">
           <span aria-hidden className="absolute top-6 right-[10%] left-[10%] hidden h-px bg-gold-500/60 lg:block" />
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 0.08} className="relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">

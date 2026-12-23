@@ -26,7 +26,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -80,11 +80,11 @@
   }
 
   .section {
-    padding-block: 5.5rem;
+    padding-block: 3.75rem;
   }
   @media (min-width: 1024px) {
     .section {
-      padding-block: 8.5rem;
+      padding-block: 5.5rem;
     }
   }
 
