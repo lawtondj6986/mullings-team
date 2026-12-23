@@ -21,7 +21,7 @@ export const services: {
       "Clear counsel before capital is committed. We assess site, market, and structure so every decision is made on evidence.",
     points: ["Acquisition and disposition strategy", "Highest-and-best-use analysis", "Owner and investor representation"],
     art: "plan",
-    image: photo("1503387762-592deb58ef4e"),
+    image: photo("1603901622056-0a5bee231395"),
   },
   {
     id: "development",
@@ -39,7 +39,7 @@ export const services: {
       "Precise positioning and qualified exposure for commercial assets and residential property, managed through closing.",
     points: ["Pricing grounded in current market data", "Targeted, discreet marketing", "Negotiation and transaction management"],
     art: "residence",
-    image: photo("1783197677947-12060a1405fe"),
+    image: photo("1772313952254-dae19b91854b"),
   },
   {
     id: "leasing",
@@ -94,7 +94,7 @@ export const properties: Property[] = [
     location: "Street retail, inline suites, and neighborhood centers",
     specs: ["Tenant placement", "Landlord representation"],
     art: "storefront",
-    image: photo("1738327265020-381120dd6bc9"),
+    image: photo("1780668495634-28c1151bbec2"),
   },
   {
     id: "office",
@@ -138,7 +138,7 @@ export const properties: Property[] = [
     location: "Established neighborhoods across the South Shore",
     specs: ["Buyer representation", "Seller representation"],
     art: "residence",
-    image: photo("1772313952254-dae19b91854b"),
+    image: photo("1783197677947-12060a1405fe"),
   },
 ];
 
