@@ -16,12 +16,12 @@ export function ContactForm() {
   // The "How can we help?" selector hands its choice to this form.
   useEffect(() => {
     const onPrefill = (event: Event) => {
-      const { interest, message } = (event as CustomEvent<{ interest: string; message: string }>).detail;
+      const { interest, message, replace } = (event as CustomEvent<{ interest: string; message: string; replace?: boolean }>).detail;
       const form = formRef.current;
       if (!form) return;
       (form.elements.namedItem("interest") as HTMLSelectElement).value = interest;
       const box = form.elements.namedItem("message") as HTMLTextAreaElement;
-      if (!box.value.trim()) box.value = message;
+      if (replace || !box.value.trim()) box.value = message;
     };
     window.addEventListener("mt:prefill", onPrefill);
     return () => window.removeEventListener("mt:prefill", onPrefill);
@@ -134,7 +134,7 @@ export function ContactForm() {
         <label htmlFor="message" className="field-label">
           Message <span aria-hidden>*</span>
         </label>
-        <textarea id="message" name="message" rows={4} required maxLength={4000} className="field resize-y" {...describe("message")} />
+        <textarea id="message" name="message" rows={6} required maxLength={4000} className="field resize-y" {...describe("message")} />
         {errorText("message")}
       </div>
 

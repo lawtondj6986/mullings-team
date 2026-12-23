@@ -1,6 +1,5 @@
 import { About } from "@/components/About";
-import { Analyzer } from "@/components/Analyzer";
-import { AreaBand } from "@/components/AreaBand";
+import { Communities } from "@/components/Communities";
 import { Contact } from "@/components/Contact";
 import { Differentiators } from "@/components/Differentiators";
 import { Faq } from "@/components/Faq";
@@ -9,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { Pathways } from "@/components/Pathways";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
+import { Tools } from "@/components/Tools";
 import { Trust } from "@/components/Trust";
 
 export default function HomePage() {
@@ -18,11 +18,11 @@ export default function HomePage() {
       <Pathways />
       <Services />
       <FeaturedProperties />
-      <AreaBand />
+      <Communities />
       <About />
       <Process />
       <Differentiators />
-      <Analyzer />
+      <Tools addressLookup={Boolean(process.env.RENTCAST_API_KEY)} />
       <Trust />
       <Faq />
       <Contact />

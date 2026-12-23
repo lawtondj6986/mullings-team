@@ -22,7 +22,8 @@ Everything to fill in lives in two files and is marked `TODO`.
 | Brokerage name / license disclosure (shown in footer) | `src/lib/site.ts` → `brokerageDisclosure` |
 | Production domain | `NEXT_PUBLIC_SITE_URL` |
 | Real listings (the grid currently shows asset classes, not listings) | `src/lib/content.ts` → `properties` |
-| Communities served | `src/lib/content.ts` → `serviceArea` |
+| Community profiles and market figures (update as new monthly data is published) | `src/lib/communities.ts` |
+| Address-level property estimates | `RENTCAST_API_KEY` |
 | Client testimonials (section switches over automatically) | `src/lib/content.ts` → `testimonials` |
 | Principal portrait | `public/team/marc-mullings.jpg` (path set in `src/lib/site.ts`) |
 | Photography for services | `src/lib/content.ts` → `services[].image` |
